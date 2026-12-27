@@ -1,0 +1,54 @@
+mixed-port: 7890
+allow-lan: true
+mode: rule
+log-level: info
+unified-delay: true
+ipv6: false
+
+sniffer:
+  enable: true
+  parse-pure-ip: false
+  force-dns-mapping: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports: [443]
+    HTTP:
+      ports: [80, 443]
+
+hosts:
+  linode-bj.linkcubecloud.dev: linode-bj.linkcube-cloud.dev
+  linode-gz.linkcubecloud.dev: linode-gz.linkcube-cloud.dev
+  linode-sh.linkcubecloud.dev: linode-sh.linkcube-cloud.dev
+
+dns:
+  enable: true
+  ipv6: false
+  use-hosts: true
+  use-system-hosts: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.0/15
+  default-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+  proxy-server-nameserver:
+    - tls://119.29.29.29
+    - tls://223.5.5.5
+  nameserver:
+    - tls://119.29.29.29
+    - tls://223.5.5.5
+    - https://dns.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  fake-ip-filter:
+    - "*.lan"
+    - "*.localdomain"
+    - "*.localhost"
+    - "*.local"
+    - "*.home.arpa"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "+.pool.ntp.org"
+    - "time.*.com"
+    - "ntp.*.com"
+    - "+.linkcubecloud.dev"
+    - "+.linkcube-cloud.dev"
