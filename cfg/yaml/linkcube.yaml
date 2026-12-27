@@ -28,12 +28,9 @@ dns:
   use-system-hosts: false
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/15
-  default-nameserver:
-    - 119.29.29.29
-    - 223.5.5.5
+
   proxy-server-nameserver:
-    - tls://119.29.29.29
-    - tls://223.5.5.5
+    - udp://127.0.0.1:7874
   nameserver:
     - tls://119.29.29.29
     - tls://223.5.5.5
